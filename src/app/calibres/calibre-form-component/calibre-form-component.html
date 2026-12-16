@@ -1,0 +1,39 @@
+
+<dialog #modalNovoCalibre class="modal-calibre">
+  <form [formGroup]="calibreForm" (ngSubmit)="onSubmit()">
+    <h2>Novo calibre</h2>
+
+    <label for="nome">Nome do calibre</label>
+
+    <input
+      id="nome"
+      type="text"
+      formControlName="nome"
+      placeholder="Ex.: 9mm"
+    />
+
+    @if (
+      calibreForm.controls.nome.touched &&
+      calibreForm.controls.nome.hasError('required')
+    ) {
+      <p>O nome do calibre é obrigatório.</p>
+    }
+
+    @if (
+      calibreForm.controls.nome.touched &&
+      calibreForm.controls.nome.hasError('minlength')
+    ) {
+      <p>Informe pelo menos 3 caracteres.</p>
+    }
+
+    <div class="acoes">
+      <button type="button" (click)="fechar()">
+        Cancelar
+      </button>
+
+      <button type="submit" [disabled]="calibreForm.invalid">
+        Cadastrar
+      </button>
+    </div>
+  </form>
+</dialog>

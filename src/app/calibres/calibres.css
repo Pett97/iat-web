@@ -1,0 +1,5 @@
+.cabecalho-acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin: 16px;
+}

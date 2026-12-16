@@ -1,0 +1,33 @@
+<div class="cabecalho-acoes">
+  <button class="btnModal" type="button" (click)="abrirModal()">
+    Novo calibre
+  </button>
+</div>
+
+<app-calibre-form
+  (calibreCadastrado)="atualizarLista()"
+/>
+
+<br>
+<table class="striped">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Calibre</th>
+      <th scope="col">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (calibre of calibres(); track calibre.id) {
+      <tr>
+        <th scope="row">{{ calibre.id }}</th>
+        <td>{{ calibre.nome }}</td>
+        <td><button type="button">Editar</button></td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="3">Nenhum calibre encontrado.</td>
+      </tr>
+    }
+  </tbody>
+</table>

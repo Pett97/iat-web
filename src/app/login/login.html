@@ -1,0 +1,30 @@
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+  <h2>Login</h2>
+  <div class="form-field">
+    <label for="login">Usuário / E-mail</label>
+    <input 
+      id="login" 
+      type="text" 
+      formControlName="login" 
+      placeholder="Digite seu usuário"
+    />
+    @if (loginForm.get('login')?.invalid && loginForm.get('login')?.touched) {
+      <span class="error-message">O campo login é obrigatório.</span>
+    }
+  </div>
+  <div class="form-field">
+    <label for="senha">Senha</label>
+    <input 
+      id="senha" 
+      type="senha" 
+      formControlName="senha" 
+      placeholder="Digite sua senha"
+    />
+    @if (loginForm.get('senha')?.invalid && loginForm.get('senha')?.touched) {
+      <span class="error-message">A senha é obrigatória.</span>
+    }
+  </div>
+  <button type="submit" [disabled]="loginForm.invalid">
+    Entrar
+  </button>
+</form>
