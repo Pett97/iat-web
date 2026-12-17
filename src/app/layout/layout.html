@@ -1,0 +1,20 @@
+<header class="container">
+  <nav>
+    <ul>
+      <li><strong>IAT</strong></li>
+    </ul>
+    <ul>
+      <li><a routerLink="/alunos" routerLinkActive="secondary">Alunos</a></li>
+      <li><a routerLink="/armas" routerLinkActive="secondary">Armas</a></li>
+      <li><a routerLink="/calibres" routerLinkActive="secondary">Calibres</a></li>
+      <li><a routerLink="/marcas" routerLinkActive="secondary">Marcas</a></li>
+      <li><a routerLink="/municoes" routerLinkActive="secondary">Munições</a></li>
+      <li><a routerLink="/lotes" routerLinkActive="secondary">Lotes</a></li>
+      <li><a routerLink="/embalagens" routerLinkActive="secondary">Embalagens</a></li>
+      <li><button type="button" class="secondary" (click)="sair()">Sair</button></li>
+    </ul>
+  </nav>
+</header>
+<main class="container">
+  <router-outlet />
+</main>

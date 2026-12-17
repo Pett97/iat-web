@@ -1,0 +1,162 @@
+<h2>Alunos</h2>
+<div class="grid">
+  <button type="button" [class.secondary]="vendoExcluidos()" (click)="mostrarAtivos()">Ativos</button>
+  <button type="button" [class.secondary]="!vendoExcluidos()" (click)="mostrarExcluidos()">Excluídos</button>
+  @if (!vendoExcluidos()) {
+    <button type="button" (click)="abrirNovo()">Novo aluno</button>
+  }
+</div>
+
+@if (erro()) {
+  <p>{{ erro() }}</p>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Nome</th>
+      <th scope="col">CPF</th>
+      <th scope="col">E-mail</th>
+      <th scope="col">Telefone</th>
+      <th scope="col">Cidade</th>
+      <th scope="col">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (aluno of alunos(); track aluno.id) {
+      <tr>
+        <th scope="row">{{ aluno.nome }}</th>
+        <td>{{ aluno.cpf }}</td>
+        <td>{{ aluno.emailPrincipal }}</td>
+        <td>{{ aluno.telefonePrincipal }}</td>
+        <td>{{ aluno.cidade }} / {{ aluno.estado }}</td>
+        <td>
+          @if (vendoExcluidos()) {
+            <button type="button" (click)="recuperar(aluno)">Recuperar</button>
+          } @else {
+            <button type="button" class="outline" (click)="abrirEdicao(aluno)">Editar</button>
+            <button type="button" class="secondary" (click)="excluir(aluno)">Excluir</button>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6">Nenhum aluno encontrado.</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<dialog #modal>
+  <article>
+    <header>
+      <button type="button" aria-label="Fechar" rel="prev" (click)="fechar()"></button>
+      <h3>{{ editandoId() == null ? 'Novo aluno' : 'Editar aluno' }}</h3>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <fieldset>
+        <legend>Pessoa</legend>
+        <div class="grid">
+          <label>
+            Nome
+            <input type="text" formControlName="nome" />
+          </label>
+          <label>
+            CPF
+            <input type="text" formControlName="cpf" maxlength="11" />
+          </label>
+          <label>
+            RG
+            <input type="text" formControlName="rg" />
+          </label>
+          <label>
+            Data de expedição do RG
+            <input type="date" formControlName="rgDataExpedicao" />
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contato</legend>
+        <div class="grid">
+          <label>
+            Telefone principal
+            <input type="text" formControlName="telefonePrincipal" />
+          </label>
+          <label>
+            <input type="checkbox" formControlName="telefonePrincipalTemWhatsapp" />
+            WhatsApp no telefone principal
+          </label>
+          <label>
+            Telefone secundário
+            <input type="text" formControlName="telefoneSecundario" />
+          </label>
+          <label>
+            <input type="checkbox" formControlName="telefoneSecundarioTemWhatsapp" />
+            WhatsApp no telefone secundário
+          </label>
+          <label>
+            E-mail principal
+            <input type="email" formControlName="emailPrincipal" />
+          </label>
+          <label>
+            <input type="checkbox" formControlName="emailPrincipalValidado" />
+            E-mail principal validado
+          </label>
+          <label>
+            E-mail secundário
+            <input type="email" formControlName="emailSecundario" />
+          </label>
+          <label>
+            <input type="checkbox" formControlName="emailSecundarioValidado" />
+            E-mail secundário validado
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Endereço</legend>
+        <div class="grid">
+          <label>
+            CEP
+            <input type="text" formControlName="cep" />
+          </label>
+          <label>
+            Estado
+            <select formControlName="estado">
+              <option value="">Selecione</option>
+              @for (estado of estados; track estado.sigla) {
+                <option [value]="estado.sigla">{{ estado.nome }}</option>
+              }
+            </select>
+          </label>
+          <label>
+            Cidade
+            <input type="text" formControlName="cidade" />
+          </label>
+          <label>
+            Logradouro
+            <input type="text" formControlName="logradouro" />
+          </label>
+          <label>
+            Número
+            <input type="number" formControlName="numeroLogradouro" min="0" />
+          </label>
+          <label>
+            Complemento
+            <input type="text" formControlName="complemento" />
+          </label>
+        </div>
+      </fieldset>
+
+      @if (form.touched && form.invalid) {
+        <small>Revise os campos obrigatórios. CPF com 11 números e telefone só com dígitos.</small>
+      }
+
+      <footer class="grid">
+        <button type="button" class="secondary" (click)="fechar()">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </footer>
+    </form>
+  </article>
+</dialog>

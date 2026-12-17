@@ -1,0 +1,140 @@
+<h2>Armas</h2>
+<button type="button" (click)="abrirNovo()">Nova arma</button>
+
+@if (erro()) {
+  <p>{{ erro() }}</p>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Modelo</th>
+      <th scope="col">Série</th>
+      <th scope="col">CRAF</th>
+      <th scope="col">Calibre</th>
+      <th scope="col">Marca</th>
+      <th scope="col">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (arma of armas(); track arma.id) {
+      <tr>
+        <th scope="row">{{ arma.modelo }}</th>
+        <td>{{ arma.numeroSerie }}</td>
+        <td>{{ arma.numeroCraf }}</td>
+        <td>{{ arma.calibre.nome }}</td>
+        <td>{{ arma.marca.nome }}</td>
+        <td>
+          <button type="button" class="outline" (click)="abrirEdicao(arma)">Editar</button>
+          <button type="button" class="secondary" (click)="excluir(arma)">Excluir</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6">Nenhuma arma encontrada.</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<dialog #modal>
+  <article>
+    <header>
+      <button type="button" aria-label="Fechar" rel="prev" (click)="fechar()"></button>
+      <h3>{{ editandoId() == null ? 'Nova arma' : 'Editar arma' }}</h3>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <div class="grid">
+        <label>
+          Registro
+          <select formControlName="localRegistroArma">
+            <option value="">Selecione</option>
+            @for (item of locais; track item) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Número CRAF
+          <input type="text" formControlName="numeroCraf" />
+        </label>
+        <label>
+          Número de série
+          <input type="text" formControlName="numeroSerie" />
+        </label>
+        <label>
+          Número do cano
+          <input type="text" formControlName="numeroCano" />
+        </label>
+        <label>
+          Modelo
+          <input type="text" formControlName="modelo" />
+        </label>
+        <label>
+          Calibre
+          <select formControlName="calibreId">
+            <option value="">Selecione</option>
+            @for (calibre of calibres(); track calibre.id) {
+              <option [value]="calibre.id">{{ calibre.nome }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Marca
+          <select formControlName="marcaId">
+            <option value="">Selecione</option>
+            @for (marca of marcas(); track marca.id) {
+              <option [value]="marca.id">{{ marca.nome }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Tipo de alma
+          <select formControlName="tipoAlmaArma">
+            <option value="">Selecione</option>
+            @for (item of tiposAlma; track item) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Tipo de uso
+          <select formControlName="tipoUsoArma">
+            <option value="">Selecione</option>
+            @for (item of tiposUso; track item) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Número de raias
+          <input type="number" formControlName="numeroRaias" min="0" />
+        </label>
+        <label>
+          Sentido das raias
+          <select formControlName="sentidoRaiasArma">
+            <option value="">Não informado</option>
+            @for (item of sentidos; track item) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Vencimento do CRAF
+          <input type="date" formControlName="dataVencimentoCraf" />
+        </label>
+        <label>
+          <input type="checkbox" formControlName="vencimentoIndeterminado" />
+          Vencimento indeterminado
+        </label>
+      </div>
+      @if (form.touched && form.invalid) {
+        <small>Preencha os campos obrigatórios da arma.</small>
+      }
+      <footer class="grid">
+        <button type="button" class="secondary" (click)="fechar()">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </footer>
+    </form>
+  </article>
+</dialog>

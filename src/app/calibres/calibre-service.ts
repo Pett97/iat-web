@@ -6,14 +6,22 @@ import { environment } from '../../environments/environments';
 
 @Service()
 export class CalibreService {
-  private readonly apiURL = `${environment.endpoints.calibres}`;
+  private readonly apiURL = environment.endpoints.calibres;
   private readonly http = inject(HttpClient);
 
-  listarTodosOsCalibres(): Observable<Calibre[]> {
+  listar(): Observable<Calibre[]> {
     return this.http.get<Calibre[]>(this.apiURL);
   }
 
-  cadastrarNovoCalibre(nome:string):Observable<Calibre>{
-    return this.http.post<Calibre>(this.apiURL,nome);
+  criar(dados: { nome: string }): Observable<Calibre> {
+    return this.http.post<Calibre>(this.apiURL, dados);
+  }
+
+  atualizar(dados: { id: number; nome: string }): Observable<Calibre> {
+    return this.http.put<Calibre>(this.apiURL, dados);
+  }
+
+  excluir(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiURL}/${id}`);
   }
 }

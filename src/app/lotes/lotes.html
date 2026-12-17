@@ -1,0 +1,63 @@
+<h2>Lotes</h2>
+<button type="button" (click)="abrirNovo()">Novo lote</button>
+
+@if (erro()) {
+  <p>{{ erro() }}</p>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Código</th>
+      <th scope="col">Munição</th>
+      <th scope="col">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (lote of lotes(); track lote.id) {
+      <tr>
+        <th scope="row">{{ lote.codigo }}</th>
+        <td>{{ lote.nomeMunicao }}</td>
+        <td>
+          <button type="button" class="outline" (click)="abrirEdicao(lote)">Editar</button>
+          <button type="button" class="secondary" (click)="excluir(lote)">Excluir</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="3">Nenhum lote encontrado.</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<dialog #modal>
+  <article>
+    <header>
+      <button type="button" aria-label="Fechar" rel="prev" (click)="fechar()"></button>
+      <h3>{{ editandoId() == null ? 'Novo lote' : 'Editar lote' }}</h3>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <label>
+        Código
+        <input type="text" formControlName="codigo" />
+      </label>
+      <label>
+        Munição
+        <select formControlName="produtoId">
+          <option value="">Selecione</option>
+          @for (municao of municoes(); track municao.id) {
+            <option [value]="municao.id">{{ municao.nome }}</option>
+          }
+        </select>
+      </label>
+      @if (form.touched && form.invalid) {
+        <small>Informe o código, com pelo menos 3 caracteres, e a munição.</small>
+      }
+      <footer class="grid">
+        <button type="button" class="secondary" (click)="fechar()">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </footer>
+    </form>
+  </article>
+</dialog>

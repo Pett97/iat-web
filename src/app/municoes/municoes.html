@@ -1,0 +1,81 @@
+<h2>Munições</h2>
+<button type="button" (click)="abrirNovo()">Nova munição</button>
+
+@if (erro()) {
+  <p>{{ erro() }}</p>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Nome</th>
+      <th scope="col">SKU</th>
+      <th scope="col">Preço</th>
+      <th scope="col">Calibre</th>
+      <th scope="col">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (municao of municoes(); track municao.id) {
+      <tr>
+        <th scope="row">{{ municao.nome }}</th>
+        <td>{{ municao.sku }}</td>
+        <td>{{ municao.preco }}</td>
+        <td>{{ municao.calibre.nome }}</td>
+        <td>
+          <button type="button" class="outline" (click)="abrirEdicao(municao)">Editar</button>
+          <button type="button" class="secondary" (click)="excluir(municao)">Excluir</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="5">Nenhuma munição encontrada.</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<dialog #modal>
+  <article>
+    <header>
+      <button type="button" aria-label="Fechar" rel="prev" (click)="fechar()"></button>
+      <h3>{{ editandoId() == null ? 'Nova munição' : 'Editar munição' }}</h3>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <label>
+        Nome
+        <input type="text" formControlName="nome" />
+      </label>
+      <label>
+        SKU
+        <input type="text" formControlName="sku" />
+      </label>
+      <label>
+        Preço
+        <input type="number" formControlName="preco" min="0" step="0.01" />
+      </label>
+      @if (editandoId() == null) {
+        <label>
+          Quantidade inicial
+          <input type="number" formControlName="quantidade" min="0" />
+        </label>
+      }
+      <label>
+        Calibre
+        <select formControlName="calibreId">
+          <option value="">Selecione</option>
+          @for (calibre of calibres(); track calibre.id) {
+            <option [value]="calibre.id">{{ calibre.nome }}</option>
+          }
+        </select>
+      </label>
+      @if (form.touched && form.invalid) {
+        <small>Nome e SKU precisam ter entre 3 e 74 caracteres.</small>
+      }
+      <footer class="grid">
+        <button type="button" class="secondary" (click)="fechar()">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </footer>
+    </form>
+  </article>
+</dialog>

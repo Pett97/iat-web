@@ -1,0 +1,54 @@
+<h2>Marcas</h2>
+<button type="button" (click)="abrirNovo()">Nova marca</button>
+
+@if (erro()) {
+  <p>{{ erro() }}</p>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Marca</th>
+      <th scope="col">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (marca of marcas(); track marca.id) {
+      <tr>
+        <th scope="row">{{ marca.id }}</th>
+        <td>{{ marca.nome }}</td>
+        <td>
+          <button type="button" class="outline" (click)="abrirEdicao(marca)">Editar</button>
+          <button type="button" class="secondary" (click)="excluir(marca)">Excluir</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="3">Nenhuma marca encontrada.</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<dialog #modal>
+  <article>
+    <header>
+      <button type="button" aria-label="Fechar" rel="prev" (click)="fechar()"></button>
+      <h3>{{ editandoId() == null ? 'Nova marca' : 'Editar marca' }}</h3>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <label for="nome-marca">
+        Nome da marca
+        <input id="nome-marca" type="text" formControlName="nome" />
+      </label>
+      @if (form.controls.nome.touched && form.controls.nome.invalid) {
+        <small>Informe o nome da marca.</small>
+      }
+      <footer class="grid">
+        <button type="button" class="secondary" (click)="fechar()">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </footer>
+    </form>
+  </article>
+</dialog>

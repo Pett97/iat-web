@@ -1,0 +1,85 @@
+<h2>Embalagens</h2>
+<button type="button" (click)="abrirNovo()">Nova embalagem</button>
+
+@if (erro()) {
+  <p>{{ erro() }}</p>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Código</th>
+      <th scope="col">Lote</th>
+      <th scope="col">Status</th>
+      <th scope="col">Entrada</th>
+      <th scope="col">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (embalagem of embalagens(); track embalagem.id) {
+      <tr>
+        <th scope="row">{{ embalagem.codigo }}</th>
+        <td>{{ embalagem.lote.codigo }} — {{ embalagem.lote.nomeMunicao }}</td>
+        <td>{{ embalagem.statusMunicao }}</td>
+        <td>{{ embalagem.dataEntrada }}</td>
+        <td>
+          <button type="button" class="outline" (click)="abrirEdicao(embalagem)">Editar</button>
+          <button type="button" class="secondary" (click)="excluir(embalagem)">Excluir</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="5">Nenhuma embalagem encontrada.</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<dialog #modal>
+  <article>
+    <header>
+      <button type="button" aria-label="Fechar" rel="prev" (click)="fechar()"></button>
+      <h3>{{ editandoId() == null ? 'Nova embalagem' : 'Editar embalagem' }}</h3>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <label>
+        Código
+        <input type="text" formControlName="codigo" />
+      </label>
+      <label>
+        Lote
+        <select formControlName="idLote">
+          <option value="">Selecione</option>
+          @for (lote of lotes(); track lote.id) {
+            <option [value]="lote.id">{{ lote.codigo }} — {{ lote.nomeMunicao }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Status
+        <select formControlName="statusMunicao">
+          @for (status of statusOpcoes; track status) {
+            <option [value]="status">{{ status }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Data de entrada
+        <input type="datetime-local" formControlName="dataEntrada" />
+      </label>
+      @if (editandoId() != null) {
+        <label>
+          Data de saída
+          <input type="datetime-local" formControlName="dataSaida" />
+        </label>
+      }
+      @if (form.touched && form.invalid) {
+        <small>Informe o código, com pelo menos 3 caracteres, e o lote.</small>
+      }
+      <footer class="grid">
+        <button type="button" class="secondary" (click)="fechar()">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </footer>
+    </form>
+  </article>
+</dialog>

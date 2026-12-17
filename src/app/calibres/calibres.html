@@ -1,15 +1,11 @@
-<div class="cabecalho-acoes">
-  <button class="btnModal" type="button" (click)="abrirModal()">
-    Novo calibre
-  </button>
-</div>
+<h2>Calibres</h2>
+<button type="button" (click)="abrirNovo()">Novo calibre</button>
 
-<app-calibre-form
-  (calibreCadastrado)="atualizarLista()"
-/>
+@if (erro()) {
+  <p>{{ erro() }}</p>
+}
 
-<br>
-<table class="striped">
+<table>
   <thead>
     <tr>
       <th scope="col">#</th>
@@ -22,7 +18,10 @@
       <tr>
         <th scope="row">{{ calibre.id }}</th>
         <td>{{ calibre.nome }}</td>
-        <td><button type="button">Editar</button></td>
+        <td>
+          <button type="button" class="outline" (click)="abrirEdicao(calibre)">Editar</button>
+          <button type="button" class="secondary" (click)="excluir(calibre)">Excluir</button>
+        </td>
       </tr>
     } @empty {
       <tr>
@@ -31,3 +30,25 @@
     }
   </tbody>
 </table>
+
+<dialog #modal>
+  <article>
+    <header>
+      <button type="button" aria-label="Fechar" rel="prev" (click)="fechar()"></button>
+      <h3>{{ editandoId() == null ? 'Novo calibre' : 'Editar calibre' }}</h3>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <label for="nome-calibre">
+        Nome do calibre
+        <input id="nome-calibre" type="text" formControlName="nome" />
+      </label>
+      @if (form.controls.nome.touched && form.controls.nome.invalid) {
+        <small>Informe o nome com pelo menos 3 caracteres.</small>
+      }
+      <footer class="grid">
+        <button type="button" class="secondary" (click)="fechar()">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </footer>
+    </form>
+  </article>
+</dialog>

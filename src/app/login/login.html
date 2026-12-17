@@ -1,30 +1,25 @@
-<form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
-  <h2>Login</h2>
-  <div class="form-field">
-    <label for="login">Usuário / E-mail</label>
-    <input 
-      id="login" 
-      type="text" 
-      formControlName="login" 
-      placeholder="Digite seu usuário"
-    />
-    @if (loginForm.get('login')?.invalid && loginForm.get('login')?.touched) {
-      <span class="error-message">O campo login é obrigatório.</span>
-    }
-  </div>
-  <div class="form-field">
-    <label for="senha">Senha</label>
-    <input 
-      id="senha" 
-      type="senha" 
-      formControlName="senha" 
-      placeholder="Digite sua senha"
-    />
-    @if (loginForm.get('senha')?.invalid && loginForm.get('senha')?.touched) {
-      <span class="error-message">A senha é obrigatória.</span>
-    }
-  </div>
-  <button type="submit" [disabled]="loginForm.invalid">
-    Entrar
-  </button>
-</form>
+<main class="container">
+  <article>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <h2>Login</h2>
+      <label for="login">
+        Usuário
+        <input id="login" type="text" formControlName="login" />
+      </label>
+      @if (loginForm.controls.login.touched && loginForm.controls.login.invalid) {
+        <small>O campo login é obrigatório.</small>
+      }
+      <label for="senha">
+        Senha
+        <input id="senha" type="password" formControlName="senha" />
+      </label>
+      @if (loginForm.controls.senha.touched && loginForm.controls.senha.invalid) {
+        <small>A senha é obrigatória.</small>
+      }
+      @if (erro()) {
+        <p>{{ erro() }}</p>
+      }
+      <button type="submit" [disabled]="loginForm.invalid">Entrar</button>
+    </form>
+  </article>
+</main>
